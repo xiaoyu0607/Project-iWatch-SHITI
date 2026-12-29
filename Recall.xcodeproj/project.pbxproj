@@ -1,0 +1,29 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+ 000000000000000000000A01 = {isa = PBXProject; buildConfigurationList = 000000000000000000000A02; compatibilityVersion = "Xcode 14.0"; developmentRegion = "zh-Hans"; knownRegions = ("zh-Hans", en, Base); mainGroup = 000000000000000000000A03; productRefGroup = 000000000000000000000A04; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000A05,);};
+ 000000000000000000000A02 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000A06,000000000000000000000A07,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+ 000000000000000000000A03 = {isa = PBXGroup; children = (000000000000000000000A10,000000000000000000000A11,000000000000000000000A12,000000000000000000000A04,); sourceTree = "<group>";};
+ 000000000000000000000A04 = {isa = PBXGroup; children = (000000000000000000000A13,); name = Products; sourceTree = "<group>";};
+ 000000000000000000000A05 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000A08; buildPhases = (000000000000000000000A14,000000000000000000000A15,000000000000000000000A16,); buildRules = (); dependencies = (); name = Recall; productName = Recall; productReference = 000000000000000000000A13; productType = "com.apple.product-type.application";};
+ 000000000000000000000A06 = {isa = XCBuildConfiguration; buildSettings = {SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; name = Debug;};
+ 000000000000000000000A07 = {isa = XCBuildConfiguration; buildSettings = {SWIFT_COMPILATION_MODE = wholemodule;}; name = Release;};
+ 000000000000000000000A08 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000A17,000000000000000000000A18,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+ 000000000000000000000A10 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Watch/Core.swift; sourceTree = "<group>";};
+ 000000000000000000000A11 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Watch/Recall.swift; sourceTree = "<group>";};
+ 000000000000000000000A12 = {isa = PBXFileReference; lastKnownFileType = text.json; path = Watch/bank.json; sourceTree = "<group>";};
+ 000000000000000000000A13 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Recall.app; sourceTree = BUILT_PRODUCTS_DIR;};
+ 000000000000000000000A14 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000A19,000000000000000000000A20,); runOnlyForDeploymentPostprocessing = 0;};
+ 000000000000000000000A15 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+ 000000000000000000000A16 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000A21,); runOnlyForDeploymentPostprocessing = 0;};
+ 000000000000000000000A17 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "拾题"; INFOPLIST_KEY_WKApplication = YES; INFOPLIST_KEY_WKWatchOnly = YES; MARKETING_VERSION = 0.1; PRODUCT_BUNDLE_IDENTIFIER = org.example.RecallWatch; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SUPPORTED_PLATFORMS = "watchos watchsimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 10.0;}; name = Debug;};
+ 000000000000000000000A18 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "拾题"; INFOPLIST_KEY_WKApplication = YES; INFOPLIST_KEY_WKWatchOnly = YES; MARKETING_VERSION = 0.1; PRODUCT_BUNDLE_IDENTIFIER = org.example.RecallWatch; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SUPPORTED_PLATFORMS = "watchos watchsimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 10.0;}; name = Release;};
+ 000000000000000000000A19 = {isa = PBXBuildFile; fileRef = 000000000000000000000A10;};
+ 000000000000000000000A20 = {isa = PBXBuildFile; fileRef = 000000000000000000000A11;};
+ 000000000000000000000A21 = {isa = PBXBuildFile; fileRef = 000000000000000000000A12;};
+ };
+ rootObject = 000000000000000000000A01;
+}

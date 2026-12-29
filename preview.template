@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾题 · 腕上题库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#172b28;font:16px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}button,select,input,textarea{font:inherit;color:inherit;border:none;border-radius:14px;padding:11px 14px;min-width:0}button,select{cursor:pointer}button{background:#e2e9df;text-align:left}button:hover{filter:brightness(.93)}button:active{transform:scale(.98)}button:disabled{opacity:.45}header,main,footer{max-width:1050px;margin:auto;padding:20px 32px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #dbe0d9}header b{font-size:22px}header span,footer,small{font-size:13px;color:#647873}main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px;padding-block:55px}.tag{font-size:13px;letter-spacing:2px;color:#16765f;font-weight:bold}h1{font-size:clamp(36px,4vw,54px);line-height:1.25;letter-spacing:-2px;margin:16px 0}p{margin:12px 0 24px}aside p{max-width:410px;color:#50635d}.sample{background:white;width:100%;max-width:400px;display:flex;align-items:center;justify-content:space-between;margin:9px 0;padding:14px 18px}.sample b{color:#16765f}.sample small{font-size:13px}.stage{background:#dde8dd;border-radius:38px;display:grid;place-items:center;padding:54px 0;overflow:hidden;position:relative}.stage:before{content:"";position:absolute;width:205px;height:100%;background:repeating-linear-gradient(90deg,#294a42,#35554a 3px,#203d37 5px);border-radius:40px}.case{position:relative;background:linear-gradient(120deg,#b0b5ac,#383d3a 34%,#80897f 70%,#333);padding:9px;border-radius:81px;box-shadow:0 20px 28px #17332850,inset 1px 1px 3px #fffa}.case:after{content:"";position:absolute;right:-11px;top:98px;height:52px;width:12px;background:repeating-linear-gradient(#747971,#363934 3px);border-radius:0 6px 6px 0}.glass{width:310px;height:378px;border:9px solid #101110;border-radius:73px;background:#000;color:white;padding:13px 10px 15px;overflow:hidden;display:flex;flex-direction:column}nav{display:flex;align-items:center;justify-content:space-between;color:#b5b9bb;padding:0 21px;font-weight:600;font-size:15px}nav button{background:none;padding:3px;color:#8ddec6}#screen{overflow:auto;padding:5px 5px 34px;scrollbar-width:thin;scrollbar-color:#474747 transparent;font-size:17px;overflow-wrap:anywhere}#screen>*{margin:6px 0}#screen button,#screen input,#screen select,#screen textarea,#screen label,.card{display:block;width:100%;background:#202224;padding:12px;border-radius:19px;color:#fff}#screen input[type=checkbox]{display:inline;width:auto;accent-color:#66ebbf}#screen small{display:block;color:#b4babb}#screen h2{font-size:22px;padding-left:8px}#screen .mint{background:#13372f;color:#88f3cd}#screen .gold{background:#392d19;color:#ffd087}#screen .ghost{background:none;color:#8ddec6;padding:4px 8px;font-size:15px}#screen b{font-size:18px}#screen .mode{padding:14px 15px}#screen .mode small{margin-top:4px}#screen .clue{color:#8ddec6;margin-top:4px}.card,.stem{white-space:pre-line}footer{border-top:1px solid #dbe0d9;flex-wrap:wrap}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{padding:8px 12px}#status{max-width:450px}svg{vertical-align:middle;margin-right:7px}#screen textarea{height:96px}#screen label{font-size:15px}#screen .stem{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:18px 8px;gap:20px}.stage{grid-row:1;padding:24px 0}aside{padding:0 14px}header,footer{padding:12px 16px}aside p{margin:8px 0}h1{font-size:30px;margin:6px 0}.tag{display:none}.sample{max-width:none}}@media(max-width:370px){.glass{width:276px}}
+</style>
+<header><b><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#146952"/><path d="M9 9h11a3 3 0 013 3v12l-7-4-7 4z" fill="none" stroke="#c4f9da" stroke-width="2"/><path d="M13 14h6" stroke="#c4f9da" stroke-width="2"/></svg>拾题</b><span>Apple Watch · 交互原型</span></header>
+<main><aside><div class="tag">离线复习 &nbsp; / &nbsp; 01</div><h1>记得几个字，<br>就从这儿找起。</h1>
+<p>在表盘内点按、输入或滚动。也可以选一个例子，直接看看题库和联想有什么区别。</p>
+<button class="sample" onclick="example(0)"><b>涨价 需求</b><small>看知识点排名　↗</small></button>
+<button class="sample" onclick="example(1)"><b>电影票</b><small>找还没标注的题　↗</small></button>
+<button class="sample" onclick="example(2)"><b>填空 ＋ 含数字</b><small>组合筛选　↗</small></button></aside>
+<section class="stage"><div class="case"><div class="glass"><nav><button id="back"></button><time>10:09</time></nav><div id="screen"></div></div></div></section></main>
+<footer><div id="status">演示数据仅在本页使用。关闭前请导出修改。</div><div class="tools"><input id="file" hidden type="file" accept=".json"><button onclick="$('paste').showModal()">粘贴题目</button><button onclick="$('file').click()">导入 JSON</button><button onclick="save()">导出题库</button><button onclick="save(true)">仅导出当前课</button><button onclick="go('courses')">全部课程</button></div></footer>
+<style>
+dialog{width:min(510px,94vw);border:0;border-radius:24px;padding:22px;background:#f5f5ef;color:#172b28}dialog::backdrop{background:#12241ecc}dialog textarea,dialog input{width:100%;margin:8px 0}dialog textarea{height:200px}dialog h2{margin:0}#problem{color:#aa3e26;font-size:14px}#submit{background:#146952;color:white}
+</style>
+<dialog id="paste"><div class="line"><h2>从文档粘贴</h2><button onclick="$('paste').close()">关闭</button></div>
+<p>从 Word 或文字版 PDF 复制题目。每题另起一行，用题号开头，答案写在对应题目后。</p>
+<input id="newname" placeholder="新课程名称" aria-label="新课程名称">
+<textarea id="raw" aria-label="题目文本" placeholder="1. 合力为零的物体一定静止。&#10;答案：错误&#10;2. 动能与速度的 ____ 成正比。&#10;答案：平方"></textarea>
+<div id="problem" role="alert"></div>
+<div class="line"><small>请核对题数、选项和答案后再导出。</small><button id="submit" onclick="pasteBank()">导入课程</button></div></dialog>
+<script>
+function pasteBank(){
+ const fail=msg=>$('problem').textContent=msg
+ let name=$('newname').value.trim()
+ if(!name||bank.some(c=>c.name===name))return fail('请填写未使用的课程名。')
+ let lines=$('raw').value.trim().split(/\r?\n/),rows=[]
+ for(let line of lines){
+ let m=line.trim().match(/^(?:第\s*(\d+)\s*题[:：]?|(\d+)(?:[、．)）]|\.(?!\d)))\s*(.*)$/)
+ if(m)rows.push([m[1]||m[2],m[3]])
+ else if(rows.length)rows.at(-1)[1]+='\n'+line
+ else return fail('第一行需以题号开头，例如 1. 或 1、。')
+ }
+ let items=[],seen=new Set()
+ for(let [num,text] of rows){
+ if(seen.has(num))return fail('题号重复，请检查第 '+num+' 题。')
+ seen.add(num)
+ let parts=text.split(/【(?:正确|参考)?答案】\s*[:：]?|(?:正确|参考)?答案\s*[:：]/).map(x=>x.trim())
+ if(parts.length!==2||!parts[0]||!parts[1])return fail('请检查第 '+num+' 题的题干及“答案：”标记。')
+ let [stem,answer]=parts
+ let kind=/A[.、．)）][\s\S]*B[.、．)）]/.test(stem)?'选择':/^(对|错|正确|错误|√|×)$/.test(answer)?'判断':/_{2,}|（\s*）/.test(stem)?'填空':'其他'
+ items.push({kind,stem,answer,topic:'',keys:''})
+ }
+ ci=bank.push({name,items})-1;reset();go('bank');$('paste').close();$('raw').value='';$('newname').value='';fail('')
+ $('status').textContent='已导入 '+items.length+' 题，请核对并导出。'
+}
+
+const seed=__BANK__, $=id=>document.getElementById(id), escapeMap={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'},esc=s=>String(s).replace(/[&<>"']/g,c=>escapeMap[c])
+let bank=structuredClone(seed), ci=0, page='home', q='',kind='全部',chapter='',digits=false, row=0, origin='bank', reveal=false,limit=10
+const kinds=['选择','填空','判断','简答','其他'],course=()=>bank[ci],items=()=>course().items
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),terms=()=>q.split(/\s+/).map(norm).filter(Boolean)
+function rank(){
+ let groups=new Map()
+ items().forEach((it,i)=>{
+ let f=[it.topic,it.keys,it.stem,it.answer].map(norm),score=0,clues=[]
+ for(let term of terms()){
+ let chars=[...term],parts=chars.length<2?[term]:chars.slice(1).map((v,j)=>chars[j]+v)
+ for(let p of parts){
+ let n=f.findIndex(x=>x.includes(p))
+ if(n>=0&&!clues.includes(p)){score+=[9,7,5,2][n];clues.push(p)}
+ }
+ let n=f.findIndex(x=>x.includes(term))
+ if(n>=0)score+=[16,12,10,3][n]
+ else if(!clues.length){
+ let loose=[...new Set(chars.filter(c=>!'的了是在和与为下列哪项'.includes(c)&&f[2].includes(c)))].sort()
+ if(loose.length>=2){score+=loose.length;clues.push(...loose)}
+ }
+ }
+ if(!score)return
+ let key=it.topic?'t'+JSON.stringify([it.chapter||'',it.topic]):'q'+i, hit=groups.get(key)
+ if(!hit)groups.set(key,{score,clues,rows:[i],topic:it.topic})
+ else if(score>hit.score){hit.rows.unshift(i);Object.assign(hit,{score,clues})}
+ else hit.rows.push(i)
+ })
+ return [...groups.values()].sort((a,b)=>b.score-a.score||a.rows[0]-b.rows[0])
+}
+const btn=(label,action,cls='')=>`<button class="${cls}" onclick="${action}">${label}</button>`
+const picker=(v,all=false)=>`<select aria-label="题型" id="kind" ${all?'onchange="kind=this.value;results()"':''}>${(all?['全部',...kinds]:kinds).map(x=>`<option ${v===x?'selected':''} value="${x}">${x==='全部'?'全部题型':x}</option>`).join('')}</select>`
+function reset(){q='';kind='全部';chapter='';digits=false;limit=10}
+function example(i){ci=0;reset();q=['涨价 需求','电影票',''][i];if(i===2){digits=true;kind='填空'}go(i===2?'bank':'assoc');document.querySelector('.stage').scrollIntoView({block:'nearest'})}
+function openRow(i){row=i;origin=page;reveal=false;go('detail')}
+function results(){
+ let data=page==='assoc'?rank():items().map((it,i)=>({rows:[i]})).filter(({rows:[i]})=>{
+ let it=items()[i];return (!chapter||it.chapter===chapter)&&(kind==='全部'||kind===it.kind)&&(!digits||/\p{Nd}/u.test(it.stem.split('\n')[0]))&&terms().every(t=>norm(it.stem).includes(t))})
+ let html=page==='assoc'&&!norm(q)?'<small>输入几个字，多个词用空格隔开。</small>':data.length?`<small>共 ${data.length} ${page==='assoc'?'项':'题'}</small>`:'<small>没有匹配，试试更短的词或放宽筛选。</small>'
+ data.slice(0,limit).forEach((hit,j)=>{
+ let i=hit.rows[0],it=items()[i]
+ if(page==='assoc')html+=btn(`<b>${j+1} · ${esc(hit.topic||'相似原题')}</b>${it.chapter?'<small>'+esc(it.chapter)+'</small>':''}<span class="stem">${esc(it.stem)}</span><small class="clue">命中 ${esc(hit.clues.slice(0,3).join(' · '))} / ${hit.rows.length} 题</small>`,hit.rows.length>1?`group(${j})`:`openRow(${i})`)
+ else html+=link(i)
+ })
+ if(data.length>limit)html+=btn('显示更多','limit+=10;results()')
+ $('results').innerHTML=html
+}
+const link=i=>btn(`<small>${items()[i].kind}</small><span class="stem">${esc(items()[i].stem)}</span>`,`openRow(${i})`)
+let groupIndex
+function group(j){groupIndex=j;go('group')}
+function go(next){
+ page=next;let html='',prev='home',label='返回'
+ if(page==='courses'){
+ label='拾题';html='<h2>我的课程</h2>'+bank.map((c,i)=>btn(esc(c.name)+'<small>'+c.items.length+' 道题</small>',`ci=${i};go('home')`)).join('')+'<input placeholder="新课程名称" id="name">'+btn('＋ 创建课程','createCourse()','mint')
+ }else if(page==='home'){
+ prev='courses';label='课程';html='<h2>'+esc(course().name)+'</h2>'+btn('<b>⌕　查题库</b><small>搜原题 · 按题型筛选</small>',"reset();go('bank')",'mint mode')+btn('<b>✦　联想知识点</b><small>输入片段 · 找相关题</small>',"reset();go('assoc')",'gold mode')+btn('＋ 录入题目',"row=-1;go('edit')",'ghost')
+ }else if(page==='assoc'||page==='bank'){
+ html=`<input aria-label="搜索" type="search" placeholder="${page==='assoc'?'联想 · 输入几个字':'搜题干'}" value="${esc(q)}" oninput="q=this.value;limit=10;results()">`
+ let chapters=[...new Set(items().map(it=>it.chapter).filter(Boolean))].sort()
+ let chapterPicker=chapters.length?`<select aria-label="章节" onchange="chapter=this.value;results()"><option value="">全部章节</option>${chapters.map(c=>`<option ${chapter===c?'selected':''}>${esc(c)}</option>`).join('')}</select>`:''
+ if(page==='bank')html+=picker(kind,true)+chapterPicker+`<label><input type="checkbox" ${digits?'checked':''} onchange="digits=this.checked;results()"> 题干含数字</label>`
+ html+='<div id="results"></div>'
+ }else if(page==='group'){
+ prev='assoc';let hit=rank()[groupIndex];if(!hit)return go('assoc')
+ html='<h2>'+esc(hit.topic)+'</h2>'+hit.rows.map(link).join('')
+ }else if(page==='detail'){
+ prev=origin;let it=items()[row]
+ html='<small>'+it.kind+' · '+esc([it.chapter,it.topic||'未标注'].filter(Boolean).join(' · '))+'</small><div class="card">'+esc(it.stem)+'</div>'+btn(reveal?'隐藏答案':'看答案','reveal=!reveal;go(\'detail\')','mint')+(reveal?'<div class="card gold">'+esc(it.answer)+'</div>':'')+btn('编辑 / 补知识点',"go('edit')",'ghost')
+ }else if(page==='edit'){
+ prev=row<0?'home':'detail';let it=items()[row]||{kind:'选择',stem:'',answer:'',topic:'',keys:''}
+ html=picker(it.kind)+['stem','answer','topic','keys','chapter'].map((k,i)=>`<small>${['题干和选项','答案','知识点（选填）','别名（选填）','章节（选填）'][i]}</small><textarea id="${k}">${esc(it[k]||'')}</textarea>`).join('')+btn('保存','edit()','mint')
+ }
+ $('back').textContent='‹ '+label;$('back').onclick=()=>go(prev)
+ $('screen').innerHTML=html;if($('results'))results();$('screen').scrollTop=0
+}
+function createCourse(){
+ let name=$('name').value.trim();if(!name||bank.some(x=>x.name===name))return alert('请填写不同的课程名')
+ ci=bank.push({name,items:[]})-1;go('home')
+}
+function edit(){
+ let it=Object.fromEntries(['kind','stem','answer','topic','keys','chapter'].map(k=>[k,$(k).value.trim()]))
+ if(!it.stem||!it.answer)return alert('请填写题干和答案')
+ if(row<0){items().push(it);go('home')}else{items()[row]=it;chapter='';if(origin==='group')origin='assoc';go('detail')}
+}
+$('file').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return
+ try{
+ let data=JSON.parse(await file.text())
+ if(!Array.isArray(data)||!data.length||!data.every(c=>typeof c.name==='string'&&c.name.trim()&&Array.isArray(c.items)&&c.items.every(it=>(it.chapter==null||typeof it.chapter==='string')&&kinds.includes(it.kind)&&['stem','answer','topic','keys'].every(k=>typeof it[k]==='string')&&it.stem.trim()&&it.answer.trim())))throw Error()
+ for(let c of data){while(bank.some(x=>x.name===c.name))c.name+='（导入）';bank.push(c)}
+ ci=bank.length-data.length;go('home');$('status').textContent='已添加 '+data.length+' 门课程，请核对题目后导出。'
+ }catch{$('status').textContent='导入失败，请检查题库 JSON 格式。'}
+ e.target.value=''
+}
+function save(single=false){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(single?[course()]:bank,null,2)],{type:'application/json'}));a.download='bank.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+go('home')
+</script>
+<style>#results>*{margin:6px 0}#results>small{padding-left:9px}</style></html>
