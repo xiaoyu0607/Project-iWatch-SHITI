@@ -76,6 +76,7 @@ struct CourseView: View {
                     .foregroundStyle(associate ? Color.orange : Color.mint)
                 }
             }
+            NavigationLink("知识点库") { PointLibrary(course: $course) }
             NavigationLink {
                 EditQuestion(course: $course, row: nil)
             } label: { Label("录入题目", systemImage: "plus") }
@@ -105,14 +106,20 @@ struct Lookup: View {
                     let hit = matches[j]
                     NavigationLink {
                         List {
+                            if let point = hit.point, !point.note.isEmpty { Text(point.note) }
+                            if hit.rows.isEmpty { Text("暂无关联题目").foregroundStyle(.secondary) }
                             ForEach(hit.rows, id: \.self) { i in questionLink(i) }
                         }.navigationTitle(hit.topic.isEmpty ? "相似原题" : hit.topic)
                     } label: {
                         VStack(alignment: .leading) {
                             Text("\(j+1) · " + (hit.topic.isEmpty ? "相似原题" : hit.topic))
                                 .foregroundStyle(hit.topic.isEmpty ? Color.secondary : Color.orange)
-                            if let name = course.items[hit.rows[0]].chapter, !name.isEmpty { Text(name).font(.caption2) }
-                            Text(course.items[hit.rows[0]].stem).lineLimit(2)
+                            if let point = hit.point, !point.chapter.isEmpty { Text(point.chapter).font(.caption2) }
+                            if let point = hit.point, !point.note.isEmpty {
+                                Text(point.note).lineLimit(2)
+                            } else if let first = hit.rows.first {
+                                Text(course.items[first].stem).lineLimit(2)
+                            }
                             Text("命中 " + hit.clues.prefix(3).joined(separator: " · ") + " / \(hit.rows.count) 题")
                                 .font(.caption2).foregroundStyle(.mint)
                         }
@@ -140,7 +147,7 @@ struct Lookup: View {
             }
         }
         .navigationTitle(associate ? "联想" : "题库")
-        .onChange(of: course.items, initial: true) { _, items in index = Index(items) }
+        .onChange(of: course, initial: true) { _, value in index = Index(value.items, points: value.catalog) }
         .onChange(of: query) { _, _ in limit = 10 }
     }
 
@@ -186,6 +193,11 @@ struct EditQuestion: View {
             }
             TextField("题干和选项", text: $draft.stem)
             TextField("答案", text: $draft.answer)
+            if !course.catalog.isEmpty {
+                NavigationLink("从知识点库选择") {
+                    PointChooser(points: course.catalog, draft: $draft)
+                }
+            }
             TextField("章节（选填）", text: Binding(get: { draft.chapter ?? "" }, set: { draft.chapter = $0 }))
             TextField("知识点（选填）", text: $draft.topic)
             TextField("别名（选填）", text: $draft.keys)
@@ -197,5 +209,76 @@ struct EditQuestion: View {
         }
         .onAppear { if let row, !loaded { draft = course.items[row]; loaded = true } }
         .navigationTitle("题目")
+    }
+}
+
+struct PointLibrary: View {
+    @Binding var course: Course
+    @State private var query = ""
+    var body: some View {
+        List {
+            NavigationLink("＋ 录入知识点") { PointEditor(course: $course, original: nil) }
+            TextField("搜名称、别名或内容", text: $query)
+            ForEach(course.catalog.filter { query.isEmpty || clean($0.label + $0.keys + $0.note).contains(clean(query)) }) { point in
+                NavigationLink(point.label) {
+                    List {
+                        Text(point.note.isEmpty ? "待补充内容" : point.note)
+                        if !point.keys.isEmpty { Text(point.keys).foregroundStyle(.mint) }
+                        NavigationLink("编辑知识点") { PointEditor(course: $course, original: point) }
+                        Section("相关题目") {
+                            ForEach(course.items.indices.filter { course.items[$0].pointID == point.id }, id: \.self) { i in
+                                NavigationLink { Detail(course: $course, row: i) } label: {
+                                    Text(course.items[i].stem).lineLimit(2)
+                                }
+                            }
+                        }
+                    }.navigationTitle(point.topic)
+                }
+            }
+        }.navigationTitle("知识点库")
+    }
+}
+
+struct PointEditor: View {
+    @Binding var course: Course
+    let original: Point?
+    @State private var draft: Point
+    @State private var duplicate = false
+    @Environment(\.dismiss) private var dismiss
+
+    init(course: Binding<Course>, original: Point?) {
+        _course = course
+        self.original = original
+        _draft = State(initialValue: original ?? Point(topic: ""))
+    }
+
+    var body: some View {
+        Form {
+            TextField("知识点名称", text: $draft.topic)
+            TextField("章节", text: $draft.chapter)
+            TextField("别名 / 关键词", text: $draft.keys)
+            TextField("定义、公式或要点", text: $draft.note)
+            if duplicate { Text("请填写名称，并避免同章重名。").foregroundStyle(.orange) }
+            Button("保存") {
+                draft.topic = draft.topic.trimmingCharacters(in: .whitespacesAndNewlines)
+                draft.chapter = draft.chapter.trimmingCharacters(in: .whitespacesAndNewlines)
+                if course.save(draft, replacing: original) { dismiss() } else { duplicate = true }
+            }
+        }.navigationTitle("知识点")
+    }
+}
+
+struct PointChooser: View {
+    let points: [Point]
+    @Binding var draft: Question
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        List(points) { point in
+            Button(point.label) {
+                draft.chapter = point.chapter
+                draft.topic = point.topic
+                dismiss()
+            }
+        }.navigationTitle("关联知识点")
     }
 }
